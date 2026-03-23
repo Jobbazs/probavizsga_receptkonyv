@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  --bg: #fdf6ee;
+  --surface: #ffffff;
+  --primary: #b5451b;
+  --primary-light: #e8795a;
+  --accent: #f0c070;
+  --text: #2c1a0e;
+  --text-muted: #7a5c45;
+  --border: #e2cdb8;
+  --shadow: 0 4px 24px rgba(44,26,14,0.10);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  width: 90%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+
+header {
+  text-align: center;
+  padding: 3rem 0 2rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+header p {
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+
+
+.kategoria-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.kategoria-wrapper label {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.kategoria-wrapper select {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  flex: 1;
+  max-width: 300px;
+}
+
+.kategoria-wrapper select:focus {
+  border-color: var(--primary);
+}
+
+
+.tabla-container {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: var(--primary);
+}
+
+thead th {
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+tbody tr:last-child { border-bottom: none; }
+
+tbody tr:hover {
+  background: #fbeede;
+}
+
+tbody tr.sor-kivalasztott {
+  background: #fde8d8;
+  border-left: 4px solid var(--primary);
+}
+
+tbody td {
+  padding: 0.8rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+tbody td:first-child { font-weight: 700; }
+tbody td:last-child { color: var(--text-muted); font-size: 0.88rem; text-transform: capitalize; }
+
+
+.egy-recept {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.egy-recept h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.kategoria-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text);
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.2rem;
+}
+
+.recept-kep {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+}
+
+.leiras {
+  line-height: 1.75;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+
+.loading, .ures {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+
+@media (max-width: 600px) {
+  .app { width: 95%; }
+
+  .kategoria-wrapper { flex-direction: column; align-items: flex-start; }
+  .kategoria-wrapper select { max-width: 100%; width: 100%; }
+
+  thead th, tbody td { padding: 0.65rem 0.8rem; font-size: 0.88rem; }
+
+  .egy-recept { padding: 1.2rem; }
+}
